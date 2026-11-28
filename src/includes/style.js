@@ -2,6 +2,7 @@ import { Nimbus } from "./Nimbus";
 import { del } from "./selectors";
 import { showMessageBig } from "./ui";
 import { ylog } from "./log";
+import { STYLE_NEGATIVE } from "./stylesheets";
 
 export function insertStyle(str, id, important)
 {
@@ -60,6 +61,11 @@ export function toggleNimbusStyles()
 	const nimbusStyles = Array.from(document.querySelectorAll("style")).filter(isNimbusStyle);
 	for(const style of nimbusStyles)
 		style.disabled = !style.disabled;
+}
+
+export function insertStyleNegative()
+{
+	insertStyle(STYLE_NEGATIVE, "styleNegative", true);
 }
 
 export function toggleWebsiteSpecificStyle()
