@@ -149,7 +149,15 @@ export const STYLE_INSPECTOR = `
 	#inspector::after, #inspector div::after { display: none; }
 `;
 
-export const STYLE_INVERT_IMAGES = "img, img:hover { filter: invert(1) hue-rotate(180deg); }";
+export const STYLE_INVERT_IMAGES = `
+	:root
+	{
+		--imgFilter: invert(1) hue-rotate(180deg) brightness(0.7);
+		--imgHoverFilter: invert(1) hue-rotate(180deg) brightness(1);
+	}
+	img { filter: var(--imgFilter) !important; }
+	img:hover { filter: var(--imgHoverFilter) !important; }
+`;
 
 export const STYLE_INDICATE_LINK_ATTRIBUTES = `
 	*[id]::before { content: " "; background: #c00; width: 10px; height: 10px; margin-right: 6px; display: inline-block; border: 5px solid #000; }
@@ -334,7 +342,7 @@ XP { color: #11FF00; }
 XS { color: #1CF; background: #113060; }
 
 mark, markgreen, markred, markblue, markpurple, markyellow, markwhite { padding: 2px 0; line-height: inherit; }
-mark { background: #048; color: #6CF; }
+mark { background: #400; color: #a00; }
 markgreen { background: #150; color: #3F0; }
 markred { background: #400; color: #C00; }
 markblue { background: #005; color: #05D; }

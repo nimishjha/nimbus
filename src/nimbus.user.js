@@ -1245,7 +1245,7 @@ function handleKeyMenuCommand(str)
 
 			case "YF": toggleStyle(STYLE_FONT_01, "styleFont01", true); break;
 			case "YH": insertStyleHighlight(); break;
-			case "YI": toggleStyle(STYLE_INVERT_IMAGES, "styleInvertImages", true); break;
+			case "YI": toggleStyle(STYLE_INVERT_IMAGES, "styleInvertImages", false); break;
 			case "YL": toggleStyle(STYLE_REVEAL_LINK_ID_AND_HREF, "styleRevealLinkIDAndHref", true); break;
 			case "YM": toggleStyle(STYLE_SHOW_SELECTORS_MINIMAL, "styleShowSelectorsMinimal", true); break;
 			case "YN": toggleStyle(STYLE_NEGATIVE, "styleNegative", true); break;
@@ -1523,7 +1523,7 @@ function handleKeyDown(e)
 			case     KEYCODES.F:                    del(["object", "embed", "video", "iframe"]); break;
 			case     KEYCODES.G:                    callFunctionWithArgs("Delete elements with class or id containing the string", deleteByClassOrIdContaining); break;
 			case     KEYCODES.H:                    callFunctionWithArgs("Mark elements by selector", markBySelector, 1); break;
-			case     KEYCODES.I:                    toggleStyle(STYLE_INVERT_IMAGES, "styleInvertImages", true); break;
+			case     KEYCODES.I:                    toggleStyle(STYLE_INVERT_IMAGES, "styleInvertImages", false); break;
 			case     KEYCODES.J:                    deleteNodesBeforeAnchorNode(); break;
 			case     KEYCODES.K:                    deleteNodesAfterAnchorNode(); break;
 			case     KEYCODES.L:                    deleteNodesBetweenMarkers(); break;
