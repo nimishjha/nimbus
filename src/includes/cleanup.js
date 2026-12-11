@@ -84,6 +84,7 @@ export function cleanupDocument()
 	appendMetadata();
 	getBestImageSrc();
 	removeRedundantHrs();
+	removeInlineStyles();
 	document.body.className = "pad100 xwrap";
 	document.documentElement.id = "nimbus";
 	document.documentElement.className = "";
@@ -677,7 +678,7 @@ export function removeInlineStyles()
 			elem.removeAttribute("style");
 }
 
-export function replaceInlineStylesWithClasses(selector = "span[style]")
+export function convertInlineStylesToClasses(selector = "span[style]")
 {
 	const elems = get(selector);
 	for(let i = 0, ii = elems.length; i < ii; i++)

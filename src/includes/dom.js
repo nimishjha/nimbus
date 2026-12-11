@@ -226,3 +226,17 @@ export function makeLastChild()
 		elem.classList.remove("markd");
 	}
 }
+
+export function insertNewlinesAfter(selector)
+{
+	const elems = document.querySelectorAll(selector);
+	for(const elem of elems)
+		elem.insertAdjacentText("afterend", "\n");
+}
+
+export function insertNewlinesBefore(selector)
+{
+	const elems = document.querySelectorAll(selector);
+	for(const elem of elems)
+		elem.insertAdjacentText("beforebegin", "\n");
+}

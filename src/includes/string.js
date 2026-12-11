@@ -1,4 +1,5 @@
 import { createElement } from "./element";
+import { REGEXES_GLOBAL } from "./constants";
 
 export function removeLineBreaks(str)
 {
@@ -68,7 +69,7 @@ export function padRight(str, width)
 	return str + ' '.repeat(width - str.length);
 }
 
-export function normalizeWhitespace(str) { return str.replace(/\s+/g, " "); }
+export function normalizeWhitespace(str) { return str.replace(REGEXES_GLOBAL.SPACES_AND_NEWLINES, " "); }
 export function removeWhitespace(str) { return str.replace(/\s+/g, ''); }
 export function normalizeString(str) { return removeWhitespace(str.toLowerCase()); }
 export function removeNonAlpha(str) { return str.replace(/[^A-Za-z]/g, ''); }

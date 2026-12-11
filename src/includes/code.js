@@ -1,6 +1,6 @@
 import { unwrapAll, removeAttributeOf } from "./element";
 import { get } from "./selectors";
-import { replaceInlineStylesWithClasses, convertClassesToCustomElements } from "./cleanup";
+import { convertInlineStylesToClasses, convertClassesToCustomElements } from "./cleanup";
 import { replaceBrsInPres } from "./preformatted";
 
 export function highlightCode()
@@ -9,7 +9,7 @@ export function highlightCode()
 	replaceBrsInPres();
 	if(get("pre span[style]"))
 	{
-		replaceInlineStylesWithClasses();
+		convertInlineStylesToClasses();
 		convertClassesToCustomElements("pre span", "x");
 		unwrapAll("pre span");
 	}

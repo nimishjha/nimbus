@@ -11,6 +11,7 @@ import { selectByRelativePosition, selectBySelectorAndRelativePosition, selectNo
 import { getNext } from "./array";
 import { makeClassSelector } from "./misc";
 import { REFERENCE_TAGNAME } from "./constants";
+import { insertNewlinesBefore, insertNewlinesAfter } from "./dom";
 
 export function deleteMarkedElements()
 {
@@ -71,12 +72,7 @@ export function deleteEmptyTextNodesUnderTagName(tagName)
 {
 	const nodes = getEmptyTextNodesUnderTagName(tagName);
 	if(nodes.length)
-	{
 		del(nodes);
-		showMessageBig(`${nodes.length} empty text nodes removed`);
-	}
-	else
-		showMessageBig(`No empty text nodes under ${tagName}`);
 }
 
 export function deleteEmptyElements(selector)
@@ -196,6 +192,9 @@ export function deleteResources()
 	del(["link", "style", "script", "message", "iframe"]);
 	document.body.className = "xwrap pad100";
 	document.documentElement.id = "nimbus";
+	deleteEmptyTextNodesUnderTagName("head");
+	insertNewlinesAfter("head *");
+	insertNewlinesBefore("meta");
 }
 
 export function deleteBySelectorAndTextMatching(selector, str)
@@ -272,7 +271,7 @@ function deleteSmallSVGs()
 {
 	const svgs = document.querySelectorAll("svg");
 	for(const svg of svgs)
-		if(svg.outerHTML.length < 500)
+		if(svg.outerHTML.length < 2000)
 			svg.remove();
 }
 

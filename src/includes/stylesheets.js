@@ -254,14 +254,14 @@ rp { margin: 10px 0; background: #110000; color: #888; padding: 40px; display: b
 rt { margin: 10px 0; padding: 20px; display: block; background: #110000; font: 12px Verdana; text-align: left; }
 rt:before { content: ""; display: block; width: 10px; height: 15px; border: 2px solid #808080; float: left; margin: -3px 20px 0 0; }
 
-button, select, textarea, input, input[class], input[type] { background: #151515; color: #909090; -moz-appearance: none; border-radius: 0; border: 0; font-family: inherit; font-size: 20px; }
+button, select, textarea, input, input[class], input[type] { background: #180000; color: #900; -moz-appearance: none; border-radius: 0; border: 0; font-family: inherit; font-size: 20px; }
 select, textarea { border: 0; box-shadow: none; }
-html input[type="checkbox"] { width: 24px; height: 24px; background: #242424; }
+html input[type="checkbox"] { width: 24px; height: 24px; background: #300; }
 button:hover, button:focus, input[type="submit"]:hover, input[type="submit"]:focus, input[type="button"]:hover, input[type="button"]:focus { background: #120000; color: #C00; border-color: #C00; }
 select:focus, textarea:focus, input:focus { color: #BBB; outline: 0; background: #0c0000; box-shadow: none; }
 html small textarea[class] { font: 12px Verdana; }
-span[class*="button"] { background: #151515; color: #909090; border: 0; border-radius: 0; }
-span[class*="button"]:hover, span[class*="button"]:focus { background: #090909; color: #CCC; }
+span[class*="button"] { background: #180000; color: #900; border: 0; border-radius: 0; }
+span[class*="button"]:hover, span[class*="button"]:focus { background: #120000; color: #C00; }
 
 autocompleteinputwrapper input, autocompleteinputwrapper input[class] { font-size: 40px; color: #BBB; }
 autocompleteinputwrapper input div, autocompleteinputwrapper input[class] div { color: #BBB; }

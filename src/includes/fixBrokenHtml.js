@@ -1,7 +1,6 @@
 import { get, del } from "./selectors";
 import { getTextNodesUnderSelector } from "./xpath";
 import { getTextLength } from "./node";
-import { normalizeWhitespace } from "./string";
 import { removeRedundantHrs, replaceBrs } from "./cleanup";
 import { deleteEmptyTextNodes, deleteEmptyElements } from "./delete";
 import { convertElement } from "./replaceElements";
@@ -144,13 +143,6 @@ export function fixParagraphs()
 	deleteEmptyElements("p");
 	rescueOrphanedTextNodes();
 	rescueOrphanedInlineElements();
-}
-
-export function normaliseWhitespaceForParagraphs()
-{
-	const pTextNodes = getTextNodesUnderSelector("p");
-	for(const node of pTextNodes)
-		node.data = normalizeWhitespace(node.data);
 }
 
 export function replaceEmptyParagraphsWithHr()

@@ -79,6 +79,7 @@ export function goToPreviousOrNextElement(selector, boolPrevious)
 		if(Nimbus.elementCycler.getLength())
 		{
 			Nimbus.elementCycler.getCurrentValue().scrollIntoView();
+			showMessageBig(`${Nimbus.elementCycler.getCurrentIndex()} / ${Nimbus.elementCycler.getLength()} elements`);
 			window.scrollBy(0, -PADDING);
 		}
 		else
@@ -92,6 +93,7 @@ export function goToPreviousOrNextElement(selector, boolPrevious)
 		if(elementToScrollTo)
 		{
 			elementToScrollTo.scrollIntoView();
+			showMessageBig(`${Nimbus.elementCycler.getCurrentIndex()} / ${Nimbus.elementCycler.getLength()} elements`);
 			window.scrollBy(0, -PADDING);
 		}
 		else

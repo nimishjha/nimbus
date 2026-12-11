@@ -238,7 +238,16 @@ export function normalizeAllWhitespace()
 {
 	const textNodes = getTextNodesNotUnderPre();
 	for(const textNode of textNodes)
-		textNode.data = textNode.data.replace(REGEXES_GLOBAL.SPACES_AND_NEWLINES, " ");
+		if(REGEXES.SPACES_AND_NEWLINES.test(textNode.data))
+			textNode.data = textNode.data.replace(REGEXES_GLOBAL.SPACES_AND_NEWLINES, " ");
+}
+
+export function normalizeWhitespaceUnderTagName(tagName)
+{
+	const textNodes = getTextNodesUnderSelector(tagName);
+	for(const textNode of textNodes)
+		if(REGEXES.SPACES_AND_NEWLINES.test(textNode.data))
+			textNode.data = textNode.data.replace(REGEXES_GLOBAL.SPACES_AND_NEWLINES, " ");
 }
 
 export function boldInlineColonHeadings()

@@ -10,6 +10,7 @@ export const REGEXES_GLOBAL = {
 export const REGEXES = {
 	UNICODE_SPACES: /[\u2000-\u200F]/,
 	SPACES: /[\s\u2000-\u200F]/,
+	SPACES_AND_NEWLINES: /[\s\n\u2000-\u200F]+/,
 	PRINTABLE_ASCII: /[\x20-\x7E]/,
 	DIGITS_ENDING_IN_PERIOD: /^\d+\.$/,
 	DIGITS_IN_SQUARE_BRACKETS: /^\[\d+\]$/,
