@@ -294,3 +294,16 @@ export function deleteInMarkedBySelector(selector)
 		showMessageBig(`Deleted ${elems.length} ${selector}s inside marked elemenst`);
 	}
 }
+
+export function deleteAllChildrenExcept(parentSelector, childrenSelector, replacementTagName)
+{
+	const parents = document.querySelectorAll(parentSelector);
+	for(const parent of parents)
+	{
+		const repl = document.createElement(replacementTagName);
+		const children = parent.querySelectorAll(childrenSelector);
+		for(const child of children)
+			repl.appendChild(child);
+		parent.replaceWith(repl);
+	}
+}
