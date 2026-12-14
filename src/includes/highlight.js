@@ -170,7 +170,7 @@ export function highlightLinksInPres()
 
 export function removeAllHighlights()
 {
-	unwrapAll("mark, markyellow, markred, markgreen, markblue, markpurple, markwhite");
+	unwrapAll("mark, markyellow, markred, markgreen, markblue, markpurple, markwhite, hl1, hl2, hl3, hl4");
 	deleteClass("trMark");
 	deleteClass("trMarkYellow");
 	deleteClass("trMarkRed");
