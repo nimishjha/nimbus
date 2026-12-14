@@ -140,10 +140,10 @@ export const STYLE_SHOW_TABLE_STRUCTURE = "th { background-image: linear-gradien
 
 export const STYLE_INSPECTOR = `
 	body.inspector { padding-bottom: 30vh; }
-	div#inspector { padding: 5px 10px; position: fixed; left: 0; bottom: 0; width: 50%; min-width: 500px; height: 30vh; overflow: hidden; background:#000; color: #AAA; text-align:left; z-index: 2147483647; font: bold 18px "Swis721 Cn BT", verdana; letter-spacing: 0; box-shadow: none; min-height: 30vh; margin: 0; }
+	div#inspector { padding: 5px 10px; position: fixed; left: 0; bottom: 0; width: 50%; min-width: 500px; height: 30vh; overflow: hidden; background:#000; color: #900; text-align:left; z-index: 2147483647; font: bold 18px "Swis721 Cn BT", verdana; letter-spacing: 0; box-shadow: none; min-height: 30vh; margin: 0; }
 	#inspector.onTop { bottom: auto; top: 0; }
-	#inspector b { color:#09F; }
-	#inspector em { font-style:normal; color:#F90; }
+	#inspector b { color:#C90; }
+	#inspector em { font-style: normal; color: #C90; }
 	.hovered { filter: contrast(1.5); }
 	#inspector div { box-shadow: none; margin: 0; padding: 0; }
 	#inspector::after, #inspector div::after { display: none; }
