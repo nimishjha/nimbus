@@ -5,6 +5,17 @@ import { Nimbus } from "./Nimbus";
 
 const MODULE_NAME = "proximitySearch";
 
+export function setMaxDistance(dist)
+{
+	if(typeof dist === "number" && dist > 0 && dist < 10)
+	{
+		Nimbus.moduleConfigs[MODULE_NAME].maxDistance = dist;
+		showMessageBig("Proximity search max distance set to " + dist);
+	}
+	else
+		showMessageError("Usage: setMaxDistance <int>");
+}
+
 function getBitCount(num)
 {
 	return num.toString(2).split('1').length - 1;
