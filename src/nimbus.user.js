@@ -302,6 +302,7 @@ import {
 	setElementsToCycleThrough,
 } from "./includes/elementCycler";
 import {
+	deleteAllChildrenExcept,
 	deleteByClassOrIdContaining,
 	deleteBySelectorAndExactText,
 	deleteBySelectorAndNormalizedText,
@@ -353,7 +354,7 @@ import {
 	swapElementPositions,
 	toggleContentEditable,
 } from "./includes/dom";
-import { proximitySearch as findMultipleStringsInProximity, proximitySearchWithinParagraphs } from "./includes/proximitySearch";
+import { proximitySearch as findMultipleStringsInProximity, proximitySearchWithinParagraphs, setMaxDistance } from "./includes/proximitySearch";
 import { generateTableOfContents, inlineFootnotes, cleanupEbook, renameImagesInDocumentByIndex } from "./includes/ebook";
 import { highlightCode } from "./includes/code";
 import { toggleBlockEditMode } from "./includes/blockEdit";
@@ -607,6 +608,7 @@ const availableFunctions = {
 	cycleTheme,
 	cycleThroughElementsContainingChildren,
 	del,
+	deleteAllChildrenExcept,
 	deleteByClassOrIdContaining,
 	deleteBySelectorAndExactText,
 	deleteBySelectorAndNormalizedText,
@@ -914,6 +916,7 @@ const availableFunctions = {
 	setHighlightTag,
 	setItalicTag,
 	setMarkerClass,
+	setMaxDistance,
 	setMinPersistSize,
 	setPreFontMonospace,
 	setPreFontProportional,

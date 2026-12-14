@@ -37,6 +37,7 @@ export function insertStyleHighlight()
 		.${Nimbus.markerClass} { box-shadow: inset 2px 2px #c00, inset -2px -2px #c00; padding: 2px; background: #000; }
 		.focused { box-shadow: inset 0px 1000px #000; color: #FFF; }
 		.${Nimbus.markerClass}2 { box-shadow: inset 2px 2px #00c, inset -2px -2px #00c; padding: 2px; }
+		.${Nimbus.markerClass}3 { box-shadow: inset 2px 2px #1c0, inset -2px -2px #1c0; padding: 2px; }
 		.${Nimbus.markerClass}::after, .${Nimbus.markerClass}2::after { content: " "; display: block; clear: both; }
 		a.${Nimbus.markerClass}::after, span.${Nimbus.markerClass}::after { content: ""; display: inline; clear: none; }
 		mark, markgreen, markred, markblue, markpurple, markyellow, markwhite { padding: 3px 0; line-height: inherit; }
