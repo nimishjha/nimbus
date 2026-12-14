@@ -240,13 +240,19 @@ function handleClick(evt)
 		logInfo(inspectorElem.textContent);
 }
 
+function passUsefulClasses(str)
+{
+	const nonASCIIRegex = /[^A-Za-z0-9 -]/;
+	return !nonASCIIRegex.test(str);
+}
+
 function handleMouseOver(evt)
 {
 	function showAttributes(elem)
 	{
 		const inspectorPanel = document.createElement('div');
 		if(elem.tagName)
-			inspectorPanel.appendChild(createElement("b", { textContent: elem.tagName.toLowerCase() }) );
+			inspectorPanel.appendChild(createElement("kbd", { textContent: elem.tagName.toLowerCase() }) );
 		if(elem.attributes)
 		{
 			const attrs = elem.attributes;
@@ -256,8 +262,17 @@ function handleMouseOver(evt)
 				const attr = attrs[i];
 				if(attr)
 				{
-					frag.appendChild(createElement("em", { textContent: " " + attr.name + "="}));
-					frag.appendChild(document.createTextNode('"' + attr.value + '"'));
+					if(attr.name == "class")
+					{
+						const usefulClassNames = attr.value.split(" ").filter(passUsefulClasses).join(" ");
+						frag.appendChild(createElement("em", { textContent: " " + attr.name + "="}));
+						frag.appendChild(document.createTextNode('"' + usefulClassNames + '"'));
+					}
+					else
+					{
+						frag.appendChild(createElement("em", { textContent: " " + attr.name + "="}));
+						frag.appendChild(document.createTextNode('"' + attr.value + '"'));
+					}
 				}
 			}
 			frag.appendChild(document.createTextNode("\n"));
