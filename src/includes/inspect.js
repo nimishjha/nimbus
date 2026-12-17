@@ -585,3 +585,19 @@ export function showDuplicateIDs()
 	}
 	showMessageBig(`${count} duplicate IDs found`);
 }
+
+export function showAttributeValuesBySelector(selector, attrName)
+{
+	const attrSet = new Set();
+	const elems = document.querySelectorAll(selector);
+	if(elems)
+	{
+		for(const elem of elems)
+		{
+			const attrValue = elem.getAttribute(attrName);
+			if(attrValue)
+				attrSet.add(elem.tagName.toLowerCase() + ":" + attrValue);
+		}
+	}
+	logInfo(Array.from(attrSet).sort().join("\n"));
+}
