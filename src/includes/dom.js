@@ -9,6 +9,7 @@ import { groupAdjacentElements } from "./groupElements";
 import { removeAttributeOf, removeAllAttributesOfTypes, copyAttribute } from "./element";
 import { getTextNodesUnderElement } from "./xpath";
 import { splitByBrs } from "./cleanup";
+import { logInfo, logYellow } from "./log";
 
 export function swapElementPositions()
 {
@@ -239,4 +240,28 @@ export function insertNewlinesBefore(selector)
 	const elems = document.querySelectorAll(selector);
 	for(const elem of elems)
 		elem.insertAdjacentText("beforebegin", "\n");
+}
+
+export function sanitizeForClassName(str)
+{
+	const sanitized = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+	return /^[a-z]/.test(sanitized) ? sanitized : "c" + sanitized;
+}
+
+export function setClassByAttributeValue(selector, attrName)
+{
+	const elems = get(selector);
+	if(elems)
+	{
+		const classNamesSet = new Set();
+		for(const elem of elems)
+		{
+			const attrVal = elem.getAttribute(attrName);
+			const sanitized = attrVal ? sanitizeForClassName(attrVal) : elem.tagName.toLowerCase() + "noattr";
+			elem.setAttribute("class", sanitized);
+			classNamesSet.add(sanitized);
+		}
+		logYellow("Assigned class names for " + selector + " by " + attrName);
+		logInfo(Array.from(classNamesSet).sort().join("\n"));
+	}
 }
