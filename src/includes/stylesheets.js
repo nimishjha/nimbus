@@ -144,6 +144,7 @@ export const STYLE_INSPECTOR = `
 	#inspector.onTop { bottom: auto; top: 0; }
 	#inspector b { color:#C90; }
 	#inspector em { font-style: normal; color: #C90; }
+	kbd { color: #a80; font-family: "sf mono"; font-weight: bold; }
 	.hovered { filter: contrast(1.5); }
 	#inspector div { box-shadow: none; margin: 0; padding: 0; }
 	#inspector::after, #inspector div::after { display: none; }
