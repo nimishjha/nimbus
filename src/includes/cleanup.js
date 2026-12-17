@@ -18,7 +18,7 @@ import { retrieve } from "./retrieve";
 import { moveIDsFromEmptyAnchors, createLinksByHrefLookup, fixInternalReferences, removeUnreferencedIDs } from "./link";
 import { isCurrentDomainLink } from "./url";
 import { getAllClassesFor } from "./inspect";
-import { replaceClass, insertAsFirstChild } from "./dom";
+import { replaceClass, insertAsFirstChild, sanitizeForClassName } from "./dom";
 import { callFunctionWithArgs } from "./command";
 import { hasDuplicateIDs } from "./validations";
 import { REFERENCE_TAGNAME } from "./constants";
@@ -540,7 +540,7 @@ export function simplifyClassNames(selector)
 	{
 		const elem = elems[i];
 		const tagName = elem.tagName.toLowerCase();
-		const className = elem.className.toString() || "";
+		const className = elem.getAttribute("class").toString() || "";
 		const oldClass = tagName + "_" + className.replace(/[^a-zA-Z0-9]+/g, "");
 		if(!oldClass.length)
 			continue;
@@ -1021,14 +1021,20 @@ export function removeUnnecessarySpans()
 	}
 }
 
-export function normalizeClassnames()
+export function normalizeClassnames(selector = "body *")
 {
-	const elems = get("body *");
+	const elems = document.querySelectorAll(selector);
 	for(const elem of elems)
-	{
 		if(elem.className.length)
-			elem.className = elem.tagName.toLowerCase() + elem.className.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
-	}
+			elem.className = elem.tagName.toLowerCase() + sanitizeForClassName(elem.className);
+}
+
+export function normalizeIDs(selector = "body *")
+{
+	const elems = document.querySelectorAll(selector);
+	for(const elem of elems)
+		if(elem.id)
+			elem.id = sanitizeForClassName(elem.id);
 }
 
 export function deleteIndexSection()
