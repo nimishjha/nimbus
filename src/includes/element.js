@@ -241,6 +241,15 @@ export function removeAllAttributesOf(selectorOrElement)
 			elem.removeAttribute(attr);
 }
 
+export function removeAllAttributesContainingString(selectorOrElement, str)
+{
+	const elems = typeof selectorOrElement === "string" ? document.querySelectorAll(selectorOrElement) : [selectorOrElement];
+	for(const elem of elems)
+		for(const attr of elem.getAttributeNames())
+			if(attr.includes(str))
+				elem.removeAttribute(attr);
+}
+
 export function removeAllAttributesExcept(selectorOrElement, stringOrArrayOfStrings)
 {
 	const elems = typeof selectorOrElement === "string" ? document.querySelectorAll(selectorOrElement) : [selectorOrElement];
