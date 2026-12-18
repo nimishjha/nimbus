@@ -113,6 +113,21 @@ export function deleteEmptyElements(selector)
 	showMessageBig(`Deleted ${count} empty elements`);
 }
 
+export function deleteEmptySvgElements(selector)
+{
+	const elems = document.querySelectorAll(selector);
+	let count = 0;
+	for(const elem of elems)
+	{
+		if(elem.children.length === 0)
+		{
+			elem.remove();
+			count++;
+		}
+	}
+	showMessageBig(`${count} elements deleted`);
+}
+
 export function deleteEmptyHeadings()
 {
 	const e = get("h1, h2, h3, h4, h5, h6");
@@ -300,7 +315,11 @@ export function deleteAllChildrenExcept(parentSelector, childrenSelector, replac
 	const parents = document.querySelectorAll(parentSelector);
 	for(const parent of parents)
 	{
-		const repl = document.createElement(replacementTagName);
+		const repl = replacementTagName ? document.createElement(replacementTagName) : document.createElement(parent.tagName);
+		if(parent.tagName.toLowerCase() === "svg" && repl.tagName.toLowerCase() === "svg")
+			for(const attr of ["xmlns", "viewBox", "width", "height"])
+				repl.setAttribute(attr, parent.getAttribute(attr));
+
 		const children = parent.querySelectorAll(childrenSelector);
 		for(const child of children)
 			repl.appendChild(child);
