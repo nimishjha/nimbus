@@ -3,7 +3,7 @@ import { showMessageBig } from "./ui";
 import { forAll } from "./misc";
 import { insertStyle } from "./style";
 import { getOne, del } from "./selectors";
-import { createSelector } from "./element";
+import { getClass, createSelector } from "./element";
 import { logYellow, logSuccess, logInfo } from "./log";
 
 function showClonedElements()
@@ -12,7 +12,7 @@ function showClonedElements()
 	if(Nimbus.clonedNodesContainer && Nimbus.clonedNodesContainer.children.length)
 	{
 		document.body.insertBefore(Nimbus.clonedNodesContainer, document.body.firstChild);
-		insertStyle("#cloneContainer { position: fixed; top: 10px; left: 10px; width: 400px; height: 400px; border: 2px solid #333; z-index: 2147483647; }", "styleCloneContainer", true);
+		insertStyle("#cloneContainer { position: fixed; top: 10px; left: 10px; width: 400px; height: 400px; border: 2px solid #333; z-index: 2147483647; overflow: hidden; }", "styleCloneContainer", true);
 		forAll("#cloneContainer *", removeStyle);
 	}
 }
@@ -44,11 +44,6 @@ function clone(elem)
 		wrapper.appendChild(elem.cloneNode(true));
 		Nimbus.clonedNodesContainer.appendChild(wrapper);
 	}
-}
-
-function getClass(elem)
-{
-	return elem.className && elem.className.baseVal !== undefined ? elem.className.baseVal : elem.className || '';
 }
 
 function addToMessages(messages, mutationType, nodes, filter)

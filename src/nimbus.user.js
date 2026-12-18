@@ -317,6 +317,7 @@ import {
 	deleteEmptyBlockElements,
 	deleteEmptyElements,
 	deleteEmptyHeadings,
+	deleteEmptySvgElements,
 	deleteEmptyTextNodes,
 	deleteEmptyTextNodesUnderTagName,
 	deleteFollowingNodesBySelector,
@@ -435,6 +436,7 @@ import {
 	numberDivs,
 	numberTableRowsAndColumns,
 	renderResourceInfo,
+	printElements,
 	setClassByDepth,
 	showAttributes,
 	showAttributeValuesBySelector,
@@ -564,6 +566,10 @@ import {
 	enableEditTextOnClick,
 	editTextOfSelectionAnchorNode,
 } from "./includes/edit";
+import {
+	makePathPointsIntegers
+} from "./includes/svg";
+
 
 const isDebugMode = true;
 
@@ -627,6 +633,7 @@ const availableFunctions = {
 	deleteEmptyBlockElements,
 	deleteEmptyElements,
 	deleteEmptyHeadings,
+	deleteEmptySvgElements,
 	deleteEmptyTextNodes,
 	deleteEmptyTextNodesUnderTagName,
 	deleteFollowingNodesBySelector,
@@ -654,7 +661,6 @@ const availableFunctions = {
 	deleteResources,
 	deleteSmallImages,
 	delRange,
-	deselect,
 	disableClickToCollectUrls,
 	disableConsoleLogs,
 	disableVideoFilter,
@@ -770,6 +776,7 @@ const availableFunctions = {
 	makeList,
 	makeOrderedList,
 	makeParagraphsByLineBreaks,
+	makePathPointsIntegers,
 	makePlainText,
 	makeTextLowerCase,
 	makeUnorderedList,
@@ -833,6 +840,7 @@ const availableFunctions = {
 	persistStreamingImages,
 	preSnakeCaseToCamelCase,
 	previousVideoFilter,
+	printElements,
 	proximitySearchWithinParagraphs,
 	relinkTableOfContents,
 	remove,
@@ -1135,6 +1143,7 @@ function handleKeyMenuCommand(str)
 			case "DF": deleteIframes(); break;
 			case "DI": deleteImages(); break;
 			case "DJ": removeEmojis(true); break;
+			case "DK": del("#cloneContainer"); break;
 			case "DN": deleteNonContentElements(); break;
 			case "DO": deleteImagePlaceholders(); break;
 			case "DP": callFunctionWithArgs("Delete elements with class or id containing text", deleteByClassOrIdContaining); break;
@@ -1159,6 +1168,7 @@ function handleKeyMenuCommand(str)
 			case "GB": groupAdjacentElements("blockquote", "blockquote", "p"); break;
 			case "GM": groupMarkedElements(Nimbus.GROUP_TAGNAME); break;
 			case "GS": groupMarkedElements("section"); break;
+			case "GH": getMarkedHTML(); break;
 
 			case "HA": getSelectionOrUserInput("Highlight all occurrences of string", highlightAllMatchesInDocument, true); break;
 			case "HE": callFunctionWithArgs("Highlight elements by tag name containing text", highlightByTagNameAndText, 2); break;
@@ -1197,6 +1207,7 @@ function handleKeyMenuCommand(str)
 			case "MF": markAllFollowingSiblings(); break;
 			case "ML": makeLastChild(); break;
 			case "MM": toggleHighlightMap(); break;
+			case "MO": toggleMutationObserver(false); break;
 			case "MP": callFunctionWithArgs("Mark elements by class or id containing text", markByClassOrIdContaining, 1); break;
 			case "MR": callFunctionWithArgs("Mark elements by selector and regex", markBySelectorAndRegex, 2); break;
 			case "MS": callFunctionWithArgs("Mark elements by selector and containing text", markBySelectorAndText, 2); break;
@@ -1217,6 +1228,7 @@ function handleKeyMenuCommand(str)
 			case "P1": setReplacementTag1("h1"); setReplacementTag2("h2"); break;
 			case "P2": setReplacementTag1("h2"); setReplacementTag2("h3"); break;
 			case "PH": replaceEmptyParagraphsWithHr(); break;
+			case "PI": makePathPointsIntegers(); break;
 			case "PQ": setReplacementTag1("quote"); setReplacementTag2("quoteauthor"); break;
 			case "PP": setPreFontProportional(); break;
 			case "PM": setPreFontMonospace(); break;

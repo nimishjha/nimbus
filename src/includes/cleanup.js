@@ -1,5 +1,5 @@
 import { Nimbus } from "./Nimbus";
-import { makePlainText, removeAllAttributesOf, emptyElement, createElement, unwrapElement, createElementWithChildren, removeAttributeOf, unwrapAll, removeAllAttributesOfTypes, removeAllAttributesExcept, deleteClass, createLinkInWrapper } from "./element";
+import { getClass, makePlainText, removeAllAttributesOf, emptyElement, createElement, unwrapElement, createElementWithChildren, removeAttributeOf, unwrapAll, removeAllAttributesOfTypes, removeAllAttributesExcept, deleteClass, createLinkInWrapper } from "./element";
 import { get, getOne, del, select, selectByTagNameAndClassMatchingRegex } from "./selectors";
 import { markElement, showMarkedElementInfo, getMarkedElements, markNavigationalLists, markElements, unmarkAll } from "./mark";
 import { replaceDiacritics, replaceSpecialCharacters, snakeCaseToCamelCase, normalizeAllWhitespace } from "./text";
@@ -540,7 +540,7 @@ export function simplifyClassNames(selector)
 	{
 		const elem = elems[i];
 		const tagName = elem.tagName.toLowerCase();
-		const className = elem.getAttribute("class").toString() || "";
+		const className = getClass(elem);
 		const oldClass = tagName + "_" + className.replace(/[^a-zA-Z0-9]+/g, "");
 		if(!oldClass.length)
 			continue;
@@ -1025,8 +1025,14 @@ export function normalizeClassnames(selector = "body *")
 {
 	const elems = document.querySelectorAll(selector);
 	for(const elem of elems)
-		if(elem.className.length)
+		if(typeof elem.className === "string" && elem.className.length)
 			elem.className = elem.tagName.toLowerCase() + sanitizeForClassName(elem.className);
+		else
+		{
+			const cn = elem.getAttribute("class");
+			if(cn)
+				elem.setAttribute("class", elem.tagName.toLowerCase() + sanitizeForClassName(cn));
+		}
 }
 
 export function normalizeIDs(selector = "body *")

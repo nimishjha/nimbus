@@ -8,6 +8,11 @@ import { replaceBrsInPres } from "./preformatted";
 import { getTextLength } from "./node";
 import { getTextNodesUnderElement } from "./xpath";
 
+export function getClass(elem)
+{
+	return elem.className && elem.className.baseVal !== undefined ? elem.className.baseVal : elem.className || '';
+}
+
 export function createElement(tag, props)
 {
 	const elem = document.createElement(tag);
