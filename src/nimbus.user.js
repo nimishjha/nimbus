@@ -73,6 +73,7 @@ import {
 } from "./includes/identifyClass";
 import {
 	forceReloadCss,
+	generateColorMapStyle,
 	insertStyle,
 	insertStyleHighlight,
 	insertStyleNegative,
@@ -682,6 +683,7 @@ const availableFunctions = {
 	generateTableOfContents,
 	getBestImageSrc,
 	showClassCounts,
+	generateColorMapStyle,
 	getContentByParagraphCount,
 	getMarkedHTML,
 	goToLastElement,

@@ -2,6 +2,7 @@ import { Nimbus } from "./Nimbus";
 import { del } from "./selectors";
 import { showMessageBig } from "./ui";
 import { ylog } from "./log";
+import { zeroPad } from "./misc";
 import { STYLE_NEGATIVE } from "./stylesheets";
 
 export function insertStyle(str, id, important)
@@ -149,4 +150,12 @@ export function forceReloadCss()
 			styleSheet.href = h + (h.indexOf('?') >= 0 ? '&' : '?') + 'forceReload=' + new Date().valueOf();
 		}
 	}
+}
+
+export function generateColorMapStyle(tagName, property, numClasses)
+{
+	const rules = [];
+	for(let i = 0; i < numClasses; i++)
+		rules.push(`${tagName}.c${zeroPad(i + 1)} { ${property}: var(--color${zeroPad(i + 1, 2)}); }`);
+	insertStyle(rules.join("\n"), "styleMap" + tagName);
 }
