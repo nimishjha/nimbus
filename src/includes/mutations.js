@@ -4,7 +4,7 @@ import { forAll } from "./misc";
 import { insertStyle } from "./style";
 import { getOne, del } from "./selectors";
 import { createSelector } from "./element";
-import { logColors } from "./log";
+import { logYellow, logSuccess, logInfo } from "./log";
 
 function showClonedElements()
 {
@@ -20,7 +20,13 @@ function showClonedElements()
 function nodeToString(node)
 {
 	if(node.nodeType === Node.ELEMENT_NODE)
-		return createSelector(node);
+	{
+		const attrs = [node.tagName];
+		if(node.id) attrs.push("#" + node.id);
+		const cn = getClass(node);
+		if(cn) attrs.push("." + cn);
+		return attrs.join(" ");
+	}
 	else
 	{
 		const parent = node.parentNode;
@@ -32,52 +38,91 @@ function nodeToString(node)
 
 function clone(elem)
 {
-	const wrapper = document.createElement("section");
-	wrapper.appendChild(elem.cloneNode(true));
-	Nimbus.clonedNodesContainer.appendChild(wrapper);
+	if(elem.tagName.toLowerCase() !== "body")
+	{
+		const wrapper = document.createElement("section");
+		wrapper.appendChild(elem.cloneNode(true));
+		Nimbus.clonedNodesContainer.appendChild(wrapper);
+	}
+}
+
+function getClass(elem)
+{
+	return elem.className && elem.className.baseVal !== undefined ? elem.className.baseVal : elem.className || '';
+}
+
+function addToMessages(messages, mutationType, nodes, filter)
+{
+	if(filter)
+	{
+		for(let i = 0, ii = nodes.length; i < ii; i++)
+		{
+			const node = nodes[i];
+			const cn = getClass(node);
+			if(cn && cn.includes("nimbusUI"))
+				continue;
+			if(node.nodeType === Node.ELEMENT_NODE && node.matches(filter))
+				messages.push(`${mutationType} ${nodeToString(node)}`);
+			else if(node.nodeType === Node.TEXT_NODE)
+				messages.push(`${mutationType} text node: ${node.data}`);
+		}
+	}
+	else
+	{
+		for(let i = 0, ii = nodes.length; i < ii; i++)
+		{
+			const node = nodes[i];
+			const cn = getClass(node);
+			if(cn && cn.includes("nimbusUI"))
+				continue;
+			if(node.nodeType === Node.ELEMENT_NODE)
+				messages.push(`${mutationType} ${nodeToString(node)}`);
+			else if(node.nodeType === Node.TEXT_NODE)
+				messages.push(`${mutationType} text node: ${node.data}`);
+		}
+	}
 }
 
 function logMutations(mutations)
 {
 	const EXCLUDED_ATTRIBUTES_SET = new Set(["opacity"]);
+	const messages = [];
+	const targetSet = new Set();
+	const targetElementsSet = new Set();
+	const attrsSet = new Set();
 	for(let i = 0, ii = mutations.length; i < ii; i++)
 	{
 		const mutation = mutations[i];
-		if(Nimbus.mutationFilterSelector && !mutation.target.matches(Nimbus.mutationFilterSelector))
-			continue;
+		targetSet.add(`mutation target: ${nodeToString(mutation.target)}`);
+		targetElementsSet.add(mutation.target);
 		if(mutation.type === "childList")
 		{
 			if(mutation.addedNodes.length)
-			{
-				for(let j = 0, jj = mutation.addedNodes.length; j < jj; j++)
-				{
-					const addedNode = mutation.addedNodes[j];
-					if(addedNode.className && addedNode.classList.contains("nimbusUI"))
-						continue;
-					console.log(`%cadded:   %c${nodeToString(addedNode)} %c${addedNode.textContent}`, logColors.green, logColors.gray, logColors.blue);
-					clone(addedNode);
-				}
-			}
+				addToMessages(messages, "added", mutation.addedNodes, Nimbus.mutationFilterSelector);
 			if(mutation.removedNodes.length)
-			{
-				for(let j = 0, jj = mutation.removedNodes.length; j < jj; j++)
-				{
-					const removedNode = mutation.removedNodes[j];
-					if( removedNode.className && removedNode.classList.contains("nimbusUI") )
-						continue;
-					console.log(`%cremoved: %c${createSelector(removedNode)} %c${removedNode.textContent}`, logColors.red, logColors.gray, logColors.blue);
-				}
-			}
+				addToMessages(messages, "removed", mutation.removedNodes, Nimbus.mutationFilterSelector);
 		}
 		else if(mutation.type === "attributes")
 		{
 			if(!Nimbus.attributeFilter || (Nimbus.attributeFilter && mutation.attributeName.includes(Nimbus.attributeFilter)))
-			{
 				if(!EXCLUDED_ATTRIBUTES_SET.has(mutation.attributeName))
-					console.log(`%c${mutation.attributeName}: %c${createSelector(mutation.target)}`, logColors.green, logColors.gray);
-			}
+					attrsSet.add(`${mutation.attributeName}: ${nodeToString(mutation.target)}`);
 		}
 	}
+	const targetElements = Array.from(targetElementsSet);
+	if(targetElements.length)
+		for(const te of targetElements)
+			if(te.nodeType === Node.ELEMENT_NODE)
+				clone(te);
+	const targets = Array.from(targetSet);
+	if(targets.length)
+		logYellow(targets.join("\n"));
+	if(messages.length)
+		logInfo(messages.join("\n"));
+
+	const attributesMessages = Array.from(attrsSet);
+	if(attributesMessages.length)
+		logSuccess(attributesMessages.join("\n"));
 }
 
 //	Useful for finding out what's changing in the DOM when, for instance, you hover over an element
