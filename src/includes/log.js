@@ -208,3 +208,10 @@ export function logError(...args)
 	const [ str, ...rest ] = args;
 	console.log(`%c${str}`, logColors.error, ...rest);
 }
+
+export function outputToPre(str)
+{
+	const pre = document.createElement("pre");
+	pre.textContent = str;
+	document.body.appendChild(pre);
+}
