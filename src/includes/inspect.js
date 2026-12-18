@@ -6,7 +6,7 @@ import { getXpathResultAsArray } from "./xpath";
 import { createSelector } from "./element";
 import { createUUID, forAll } from "./misc";
 import { trimAt } from "./string";
-import { xlog, ylog, logInfo } from "./log";
+import { xlog, ylog, logInfo, outputToPre } from "./log";
 import { toggleStyle, insertStyle } from "./style";
 import { STYLE_INSPECTOR, STYLE_SHOW_SELECTORS } from "./stylesheets";
 import { BLOCK_TAGS, INLINE_TAGS } from "./constants";
@@ -600,4 +600,51 @@ export function showAttributeValuesBySelector(selector, attrName)
 		}
 	}
 	logInfo(Array.from(attrSet).sort().join("\n"));
+}
+
+function addElem(elemsData, depth, elem)
+{
+	const tagName = elem.tagName.toLowerCase();
+	const tn = tagName === "text" ? "text:" + elem.textContent.trim() : tagName;
+	const id = elem.id;
+	const cn = elem.getAttribute("class");
+	const indent = "\t".repeat(depth);
+
+	if(id)
+	{
+		if(cn)
+			elemsData.push(`${indent}${tn} #${id} .${cn}`);
+		else
+			elemsData.push(`${indent}${tn} #${id}`);
+	}
+	else if(cn)
+		elemsData.push(`${indent}${tn} .${cn}`);
+	else
+		elemsData.push(`${indent}${tn}`);
+}
+
+function printElement(root)
+{
+	if (!root || !(root instanceof Element)) return;
+
+	const stack = [{ el: root, depth: 0 }];
+	const elemsData = [];
+
+	while (stack.length)
+	{
+		const { el, depth } = stack.pop();
+		addElem(elemsData, depth, el);
+
+		for (let i = el.children.length - 1; i >= 0; i--)
+			stack.push({ el: el.children[i], depth: depth + 1 });
+	}
+
+	outputToPre(elemsData.join("\n"));
+}
+
+export function printElements(selector)
+{
+	const elems = document.querySelectorAll(selector);
+	for(const elem of elems)
+		printElement(elem);
 }
