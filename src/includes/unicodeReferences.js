@@ -4,16 +4,16 @@ import { getTextNodesUnderSelector } from "./xpath";
 function replaceUnicodeSuperscriptDigitsInReferences()
 {
 	const replacements = {
-		"⁰": "0",
-		"¹": "1",
-		"²": "2",
-		"³": "3",
-		"⁴": "4",
-		"⁵": "5",
-		"⁶": "6",
-		"⁷": "7",
-		"⁸": "8",
-		"⁹": "9",
+		"\u2070": "0",
+		"\u00b9": "1",
+		"\u00b2": "2",
+		"\u00b3": "3",
+		"\u2074": "4",
+		"\u2075": "5",
+		"\u2076": "6",
+		"\u2077": "7",
+		"\u2078": "8",
+		"\u2079": "9",
 	};
 
 	const regularExpressions = {};
