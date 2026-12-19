@@ -1,3 +1,6 @@
+import { highlightInTextNodes } from "./highlight";
+import { getTextNodesUnderSelector } from "./xpath";
+
 function replaceUnicodeSuperscriptDigitsInReferences()
 {
 	const replacements = {
@@ -35,10 +38,8 @@ function replaceUnicodeSuperscriptDigitsInReferences()
 	}
 }
 
-function fixUnicodeReferences()
+export function fixUnicodeReferences()
 {
 	highlightInTextNodes(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, "reference");
 	replaceUnicodeSuperscriptDigitsInReferences();
 }
-
-fixUnicodeReferences();
