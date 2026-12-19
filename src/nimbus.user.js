@@ -569,7 +569,13 @@ import {
 import {
 	makePathPointsIntegers
 } from "./includes/svg";
-
+import {
+	collectHoveredLink,
+	showCollectedLinks
+} from "./includes/collectLinks";
+import {
+	fixUnicodeReferences
+} from "./includes/unicodeReferences";
 
 const isDebugMode = true;
 
@@ -602,6 +608,8 @@ const availableFunctions = {
 	cloneBody,
 	closeCustomPrompt,
 	collapseMultipleLineBreaksInPres,
+	collectHoveredLink,
+	showCollectedLinks,
 	convertClassesToCustomElements,
 	convertDivsToParagraphs,
 	convertElement,
@@ -681,6 +689,7 @@ const availableFunctions = {
 	fixParagraphs,
 	fixTextAroundReferences,
 	fixTextWithinReferences,
+	fixUnicodeReferences,
 	focusButton,
 	forAllMarked,
 	forceImageHeight,
@@ -1556,6 +1565,7 @@ function handleKeyDown(e)
 			case     KEYCODES.N:                    toggleStyle(STYLE_INDICATE_LINK_ATTRIBUTES, "styleShowIDsAndHrefs", true); break;
 			case     KEYCODES.O:                    customPrompt("Highlight all text nodes matching").then(highlightAllTextNodesMatching); break;
 			case     KEYCODES.P:                    makeAnchorNodePlainText(); break;
+			case     KEYCODES.Q:                    collectHoveredLink(); break;
 			case     KEYCODES.R:                    toggleKeyMenu("R"); break;
 			case     KEYCODES.S:                    toggleContentEditable(); break;
 			case     KEYCODES.T:                    tabifySpacesInPres(); break;

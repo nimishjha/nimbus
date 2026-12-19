@@ -74,4 +74,5 @@ export const Nimbus = {
 	bestImagesData: [],
 	largeImagesData: [],
 	streamingImages: [],
+	collectedLinks: [],
 };

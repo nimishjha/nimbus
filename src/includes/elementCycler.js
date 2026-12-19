@@ -93,7 +93,7 @@ export function goToPreviousOrNextElement(selector, boolPrevious)
 		if(elementToScrollTo)
 		{
 			elementToScrollTo.scrollIntoView();
-			showMessageBig(`${Nimbus.elementCycler.getCurrentIndex()} / ${Nimbus.elementCycler.getLength()} elements`);
+			showMessageBig(`${Nimbus.elementCycler.getCurrentIndex() + 1} / ${Nimbus.elementCycler.getLength()} elements`);
 			window.scrollBy(0, -PADDING);
 		}
 		else
